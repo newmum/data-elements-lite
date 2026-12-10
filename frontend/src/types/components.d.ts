@@ -95,7 +95,6 @@ declare module 'vue' {
     MenuSearch: typeof import('./../components/base/menu-search.vue')['default']
     MultiImageUpload: typeof import('./../components/form/multi-image-upload.vue')['default']
     NavbarActions: typeof import('./../layouts/components/NavBar/components/NavbarActions.vue')['default']
-    Notification: typeof import('./../components/base/notification.vue')['default']
     NumberRange: typeof import('./../components/form/number-range.vue')['default']
     OperationColumn: typeof import('./../components/data/operation-column.vue')['default']
     PageList: typeof import('./../components/template/page-list.vue')['default']

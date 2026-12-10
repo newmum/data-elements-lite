@@ -24,8 +24,8 @@
   "defaultPasswordHashIncluded": true,
   "outputs": {
     "db/schema.sql": "774537cd5fd653619dd4425933ddb0ebc086407e9ffb731c80bcc378d7f447fd",
-    "db/mysql/init.sql": "2e17ce75ce45dd988f7cd33383f649ec4c3608db11f85fae5d38d8aca68a2f55",
-    "db/dameng/init.sql": "cc3031f92e8d6b6880046a66872052bb56077e4063c088628bd8e9c828bebb3c",
-    "backend/src/main/resources/sql/seed.sql": "9ee2e7f9471bee8e957ea3cb465225a6805d34c5a0d6f40dbe05b3d61206321f"
+    "db/mysql/init.sql": "b7ee4312cce6eb0eadb328f761f706c681a0272c7879d6f8bcb457d9f2a676b5",
+    "db/dameng/init.sql": "a30146e582ce7d1297ebdb7719af7f55912290efda62806ffd24ccb259f1a8b8",
+    "backend/src/main/resources/sql/seed.sql": "dd0b1a6823a087d7a2ab2d09280bc93b2d10c024159d6fc2bef2c6de9bcd6a21"
   }
 }

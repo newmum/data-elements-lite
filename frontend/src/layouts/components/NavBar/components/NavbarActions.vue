@@ -1,22 +1,9 @@
 <template>
   <div :class="['navbar-actions', navbarActionsClass]">
-    <!-- 桌面端工具项 -->
-    <!--    <template>-->
     <!-- 搜索 -->
     <div class="navbar-actions__item">
       <MenuSearch />
     </div>
-
-    <!-- 全屏 -->
-    <!-- <div class="navbar-actions__item">
-        <Fullscreen />
-      </div> -->
-
-    <!-- 通知 -->
-    <!-- <div class="navbar-actions__item">
-        <Notification />
-      </div> -->
-    <!--    </template>-->
 
     <!-- 用户菜单 -->
     <div class="navbar-actions__item">
@@ -60,43 +47,26 @@
 </template>
 
 <script setup lang="ts">
-import { getCurrentInstance } from "vue";
 import { useMediaQuery } from "@vueuse/core";
 import { useRoute, useRouter } from "vue-router";
-import { hasRuntimeSfc } from "@/plugins/compiler/runtime-sfc";
-import { useSettingStore, useUserStore } from "@/store";
+import { useUserStore } from "@/store";
 import PersonalCenterDialog from "./PersonalCenterDialog.vue";
-
-// 导入子组件
-// import MenuSearch from "@/components/base/MenuSearch/index.vue";
-// import Fullscreen from "@/components/base/Fullscreen/index.vue";
-// import Notification from "@/components/template/Notification/index.vue";
 
 const props = defineProps<{
   theme?: "light" | "dark";
 }>();
 
 const userStore = useUserStore();
-const settingStore = useSettingStore();
 
 const route = useRoute();
 const router = useRouter();
 const profileVisible = ref(false);
 const isTouchOnly = useMediaQuery("(hover: none)");
-const app = getCurrentInstance()?.appContext.app;
-const shoppingCarReady = computed(() => hasRuntimeSfc(app, "shopping-car"));
 /**
  * 打开当前用户资料弹窗
  */
 function handleProfileClick() {
   profileVisible.value = true;
-}
-
-/**
- * 打开系统管理页面
- */
-function handleSettingClick() {
-  router.push({ path: "/setting" });
 }
 
 // 根据主题和侧边栏配色方案选择样式类
@@ -140,17 +110,6 @@ function logout() {
   display: flex;
   align-items: center;
   height: 100%;
-
-  &__cart {
-    width: 44px;
-    margin-right: clamp(0px, 0.8vw, 16px);
-
-    &:empty {
-      // 保留导航宽度，把空位放到搜索入口前。
-      order: -1;
-      pointer-events: none;
-    }
-  }
 
   &__item {
     position: relative;

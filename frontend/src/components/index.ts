@@ -9,10 +9,7 @@ import RegisterBody from "@/components/business/register-body.vue";
 import RegisterAction from "@/components/business/register-action.vue";
 
 export function setupComponents(app: App<Element>) {
-  registerComponents(app, {
-    // 排除指定文件
-    exclude: ["base/notification.vue"],
-  });
+  registerComponents(app);
   app.component("NativeEditor", defineAsyncComponent(() => import("@/components/NativeEditor/index.vue")));
   app.component("RegisterModal", RegisterModal);
   app.component("AssetRegister", AssetRegister);
