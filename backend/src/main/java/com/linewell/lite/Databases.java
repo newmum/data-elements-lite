@@ -47,7 +47,7 @@ public final class Databases {
         String locations = nifi.driverPaths() == null ? "" : nifi.driverPaths().entrySet().stream()
             .filter(entry -> entry.getValue() != null && !entry.getValue().isBlank())
             .map(entry -> entry.getKey() + "=" + entry.getValue()).collect(java.util.stream.Collectors.joining("\n"));
-        jdbc.update("INSERT INTO nifi_node_t (tid,network_type,network_code,node_name,node_code,base_url,root_process_group_id,auth_username,auth_password,jdbc_driver_locations,enabled,is_default,created_time,updated_time,is_del) VALUES ('lite_nifi_default','LITE','LITE','Lite 接入节点','lite_nifi_default',?,?,?,?,?,1,1,CURRENT_TIMESTAMP(6),CURRENT_TIMESTAMP(6),0)",
+        jdbc.update("INSERT INTO nifi_node_t (tid,network_type,network_code,node_name,node_code,base_url,root_process_group_id,auth_username,auth_password,jdbc_driver_locations,enabled,is_default,created_time,updated_time,is_del) VALUES ('lite_nifi_default','公安网','GAW','数据接入主节点','LITE_NIFI',?,?,?,?,?,1,1,CURRENT_TIMESTAMP(6),CURRENT_TIMESTAMP(6),0)",
             nifi.url(), nifi.parentGroup(), nifi.username(), nifi.password(), locations);
       }
     } catch (RuntimeException failure) {

@@ -24,8 +24,6 @@ import {
   getTid,
   getAccessTaskId,
   getPipelineId,
-  notifyCanvasContentError,
-  notifyCanvasContentReady,
 } from '@haitong/api/iframeBridge';
 import { fetchPipelineTemplate, fetchTaskChain, fetchPipelineById } from '@haitong/api/pipelines';
 import { getSessionRevision } from '@haitong/api/bridgeSession';
@@ -114,7 +112,6 @@ export default function EditorPage() {
           if (!isCurrent()) return;
           const errorMessage = e?.response?.data?.error ?? e?.message ?? '画布数据加载失败';
           setCanvasDataError(String(errorMessage));
-          notifyCanvasContentError(String(errorMessage));
         })
         .finally(() => {
           if (isCurrent()) setCanvasDataLoading(false);
@@ -152,7 +149,6 @@ export default function EditorPage() {
           const errorMessage = e?.response?.data?.error ?? e?.message ?? '画布模板加载失败';
           console.warn('加载画布模板失败:', errorMessage);
           setCanvasDataError(String(errorMessage));
-          notifyCanvasContentError(String(errorMessage));
         })
         .finally(() => {
           if (isCurrent()) setCanvasDataLoading(false);
@@ -160,18 +156,6 @@ export default function EditorPage() {
     }
     return () => { active = false; fetchStartedRef.current = false; };
   }, [loadDsl, setCurrentPipeline, setChain, message, queryClient, loadAttempt]);
-
-  useEffect(() => {
-    if (!manifestQuery.isLoading && !canvasDataLoading && !canvasDataError && !manifestQuery.isError) {
-      notifyCanvasContentReady();
-    }
-  }, [manifestQuery.isLoading, manifestQuery.isError, canvasDataLoading, canvasDataError]);
-
-  useEffect(() => {
-    if (manifestQuery.isError && !manifestQuery.data) {
-      notifyCanvasContentError('组件清单加载失败，请检查后端服务后重试');
-    }
-  }, [manifestQuery.isError, manifestQuery.data]);
 
   // Keep the parent-to-canvas transition visually continuous while manifests and DSL load.
   if ((manifestQuery.isLoading || canvasDataLoading) && !forceContinue) {

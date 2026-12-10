@@ -28,7 +28,6 @@
     <dependency><groupId>org.elasticsearch.client</groupId><artifactId>elasticsearch-rest-high-level-client</artifactId><version>7.17.15</version></dependency>
     <dependency><groupId>org.ssssssss</groupId><artifactId>magic-api-plugin-elasticsearch</artifactId><version>2.2.2</version></dependency>
     <dependency><groupId>org.apache.maven</groupId><artifactId>maven-artifact</artifactId><version>3.9.11</version></dependency>
-    <dependency><groupId>org.apache.poi</groupId><artifactId>poi-ooxml</artifactId><version>4.1.2</version></dependency>
     <dependency><groupId>org.redisson</groupId><artifactId>redisson</artifactId><version>3.23.2</version></dependency>
   </dependencies>
   <build><directory>${lite.build.directory}</directory><finalName>data-elements-lite</finalName>

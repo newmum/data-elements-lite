@@ -26,6 +26,8 @@ const normalizedIcon = computed(() => {
   if (!raw || raw.startsWith("el-icon")) return raw;
   const key = raw.toLowerCase().replace(/[\s_-]/g, "");
   const aliases: Record<string, string> = {
+    gbase8a: "gbase8a",
+    gbase8s: "gbase8a",
     pg: "postgresql",
     postgres: "postgresql",
     postgresql: "postgresql",

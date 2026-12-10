@@ -1,4 +1,4 @@
-import { normalizeSourceManifestKey, sinkDbType, buildJdbcUrl, connectionProductPatch, connectionFieldVisible } from "./registeredDatasourceType";
+import { normalizeSourceManifestKey, sinkDbType, buildJdbcUrl } from "./registeredDatasourceType";
 ﻿import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { AutoComplete, Divider, Drawer, Form, Input, InputNumber, Select, Switch, Button, Space, Spin, Modal, Tabs, Table, Tooltip, App as AntdApp } from 'antd';
 import ConfigFieldLabel from './ConfigFieldLabel';
@@ -38,14 +38,9 @@ import { getNifiOverlayContainer } from './overlayContainer';
 import { registeredDatasourceId, resolveDatasourceId } from '@haitong/api/datasourceIdentity';
 import { upstreamTableSources } from './materializeSources';
 import { columnLabels, columnsForMapping, mappingColumnNodes, missingMappingColumnProbes, mappingTableReference, mappingTableSelectionPatch } from './fieldMappingColumns';
-import CustomSqlEditor, { type CustomSqlEditorHandle } from './CustomSqlEditor';
-import FilterEditor from './FilterEditor';
-import BranchEditor, { type BranchRoute } from './BranchEditor';
-import type { BusinessCondition } from './ConditionBuilder';
 import { COMPONENT_ICONS, getComponentIcon } from './databaseIcons';
 import { compareCanvasManifests } from './manifestOrder';
 import ProbeColumnsModal, { type ProbeColumnsSummary } from './ProbeColumnsModal';
-import ScriptProcessEditor, { isScriptProcess, scriptProcessError } from './ScriptProcessEditor';
 
 const CAT_ICON: Record<ComponentCategory, React.ReactNode> = {
   source: <DatabaseOutlined />,
@@ -526,8 +521,6 @@ function isIncrementalVisible(field: FieldSchema, config: Record<string, unknown
 export default function ConfigDrawer() {
   const [mappingView,setMappingView]=useState<'list'|'visual'|'dsl'>('list');
   const [targetFieldsOpen,setTargetFieldsOpen]=useState(false);
-  const sqlEditorRef = useRef<CustomSqlEditorHandle>(null);
-  const [sqlGenerating, setSqlGenerating] = useState(false);
   const { message } = AntdApp.useApp();
   const [probeSummary, setProbeSummary] = useState<ProbeColumnsSummary | null>(null);
   const drawerNodeId = useCanvasStore((s) => s.drawerNodeId);
@@ -549,7 +542,6 @@ export default function ConfigDrawer() {
   );
 
   const open = drawerNodeId !== null;
-  useEffect(() => { setSqlGenerating(false); }, [drawerNodeId]);
   useEffect(() => { setProbeSummary(null); }, [drawerNodeId]);
 
   // 先弹出 Drawer，再延迟渲染内容，避免首帧动画卡顿。
@@ -788,11 +780,7 @@ export default function ConfigDrawer() {
   const cat: ComponentCategory = node?.category ?? 'source';
   const headerIcon = getComponentIcon(manifest?.key ?? '', node?.config.dbType) ?? COMPONENT_ICONS[cat] ?? CAT_ICON[cat] ?? <AppstoreOutlined />;
   const isFieldMappingDrawer = ['transform.field-mapping', 'transform.field-enrichment'].includes(manifest?.key ?? '');
-  const isCustomSqlDrawer = manifest?.key === 'transform.sql';
-  const isFilterDrawer = manifest?.key === 'transform.filter';
-  const isBranchDrawer = manifest?.key === 'branch.conditions';
-  const isScriptDrawer = isScriptProcess(manifest?.key);
-  const isTopActionDrawer = isFieldMappingDrawer || isCustomSqlDrawer || isFilterDrawer || isBranchDrawer || isScriptDrawer;
+  const isTopActionDrawer = isFieldMappingDrawer;
 
   // 本地状态用于节点名称输入。
   const [nodeName, setNodeName] = useState(node ? governanceNodeLabel(node.manifestKey, node.label) : '');
@@ -1130,7 +1118,7 @@ export default function ConfigDrawer() {
       }
       const jdbcUrl = usesServerManagedHiveProfile ? undefined : (isHuaweiMrsHive
         ? (item.jdbcUrl || item.jdbcURL || buildHuaweiMrsHiveJdbcUrl(item, host, port, database))
-        : (item.jdbcUrl || item.jdbcURL || buildJdbcUrl(dbType, host, port, database, item.connectionType ?? item.jdbcType, item.gaussdbVariant)));
+        : (item.jdbcUrl || item.jdbcURL || buildJdbcUrl(dbType, host, port, database, item.connectionType ?? item.jdbcType)));
       if (jdbcUrl) basePatch.jdbcUrl = jdbcUrl;
       updateConfig(node.id, basePatch);
       message.success(`已选择目标库：${item.label || database || host}`);
@@ -1145,7 +1133,7 @@ export default function ConfigDrawer() {
       basePatch.dbType = normalizedDbType;
       const jdbcUrl = usesServerManagedHiveProfile ? undefined : (isHuaweiMrsHive
         ? (item.jdbcUrl || item.jdbcURL || buildHuaweiMrsHiveJdbcUrl(item, host, port, database))
-        : (item.jdbcUrl || item.jdbcURL || buildJdbcUrl(item.dbType, host, port, database, item.connectionType ?? item.jdbcType, item.gaussdbVariant)));
+        : (item.jdbcUrl || item.jdbcURL || buildJdbcUrl(item.dbType, host, port, database, item.connectionType ?? item.jdbcType)));
       if (jdbcUrl) basePatch.jdbcUrl = jdbcUrl;
     }
     updateConfig(node.id, basePatch);
@@ -1537,7 +1525,7 @@ export default function ConfigDrawer() {
         value={value}
         onChange={(v) => updateConfig(node.id, field.key === 'syncMode'
           ? syncSettingsPatch(node.config, { ...syncSettings(node.config), syncMode: v as ReturnType<typeof syncSettings>['syncMode'], deleteTargetData: false })
-          : connectionProductPatch(node.config, field.key, v))}
+          : { [field.key]: v })}
         disabled={disabled}
       />
     );
@@ -1672,7 +1660,6 @@ export default function ConfigDrawer() {
       if (!field.required) return;
       if (!scheduleFieldVisible(field.key, node.config)) return;
       // 跳过不可见字段。
-      if (!connectionFieldVisible(manifest.key, field.key, node.config)) return;
       if (!isVisible(field, node.config)) return;
       if (!isIncrementalVisible(field, node.config, manifest.key)) return;
       // 跳过只读字段。
@@ -1697,10 +1684,6 @@ export default function ConfigDrawer() {
     }
     if (manifest.category === 'source') {
       const error = sourceReadConfigurationError(enhancedFields, node.config);
-      if (error) { message.error(error); return false; }
-    }
-    if (isScriptDrawer) {
-      const error = scriptProcessError(manifest.key, node.config);
       if (error) { message.error(error); return false; }
     }
     if (manifest.category === 'source' && enhancedFields.some(field => field.key === 'syncMode')) {
@@ -1747,7 +1730,7 @@ export default function ConfigDrawer() {
           // The unified field component exposes its mode beside the rule editor;
           // rendering it as a normal form row wastes a full line of vertical space.
           if (isUnifiedFieldMapping && f.key === 'executionMode') return false;
-          return connectionFieldVisible(manifest.key, f.key, node.config) && isVisible(f, node.config) && isIncrementalVisible(f, node.config, manifest.key);
+          return isVisible(f, node.config) && isIncrementalVisible(f, node.config, manifest.key);
         }).map((field) => (
           <Form.Item
             key={field.key}
@@ -1788,42 +1771,7 @@ export default function ConfigDrawer() {
                   onReloadColumns={() => setMappingProbeRetry((value) => value + 1)}
                 />
               </div>
-            ) : manifest.key === 'transform.sql' && field.key === 'sql' ? (
-              <CustomSqlEditor
-                key={node.id}
-                ref={sqlEditorRef}
-                onGeneratingChange={setSqlGenerating}
-                value={String(node.config[field.key] ?? field.default ?? '')}
-                onChange={(v) => updateConfig(node.id, { [field.key]: v })}
-                executionMode={node.config.executionMode}
-                onExecutionModeChange={(v) => updateConfig(node.id, { executionMode: v })}
-                sourceNode={sqlContext?.sourceNode}
-                sourceNodes={sqlContext?.sourceNodes}
-                sinkNode={sqlContext?.sinkNode}
-                onOutputColumnsChange={(outputColumns) => {
-                  const current = Array.isArray(node.config.outputColumns) ? node.config.outputColumns : [];
-                  if (JSON.stringify(current) !== JSON.stringify(outputColumns)) updateConfig(node.id, { outputColumns });
-                }}
-              />
-            ) : manifest.key === 'transform.filter' && field.key === 'whereClause' ? (
-              <FilterEditor
-                value={String(node.config[field.key] ?? field.default ?? '')}
-                onChange={(v) => updateConfig(node.id, { [field.key]: v })}
-                rules={Array.isArray(node.config.filterRules) ? node.config.filterRules as BusinessCondition[] : []}
-                onRulesChange={(filterRules) => updateConfig(node.id, { filterRules })}
-                sourceNodes={sqlContext?.sourceNodes}
-                keepMode={node.config.keepMode === 'UNMATCHED' ? 'UNMATCHED' : 'MATCHED'}
-                onKeepModeChange={(keepMode) => updateConfig(node.id, { keepMode })}
-              />
-            ) : manifest.key === 'branch.conditions' && field.key === 'routes' ? (
-              <BranchEditor
-                routes={Array.isArray(node.config.routes) ? node.config.routes as BranchRoute[] : []}
-                onChange={(routes) => updateConfig(node.id, { routes })}
-                sourceNodes={sqlContext?.sourceNodes}
-                defaultRouteName={String(node.config.defaultRouteName ?? '其他')}
-                onDefaultRouteNameChange={(defaultRouteName) => updateConfig(node.id, { defaultRouteName })}
-              />
-            ) : manifest.key === 'branch.conditions' && field.key === 'defaultRouteName' ? null : (
+            ) : (
               renderSmartField(field)
             )}
           </Form.Item>
@@ -1838,11 +1786,11 @@ export default function ConfigDrawer() {
       open={open}
       getContainer={getNifiOverlayContainer}
       onClose={() => openDrawer(null)}
-      width={isScriptDrawer ? 'min(660px, calc(100vw - 24px))' : isFieldMappingDrawer ? 'min(980px, calc(100vw - 32px))' : isCustomSqlDrawer || isFilterDrawer || isBranchDrawer ? 'min(1180px, calc(100vw - 32px))' : 'min(460px, 100vw)'}
+      width={isFieldMappingDrawer ? 'min(980px, calc(100vw - 32px))' : 'min(460px, 100vw)'}
       placement="right"
       mask={false}
       closable={false}
-      rootClassName={isFieldMappingDrawer ? 'field-mapping-config-drawer'+(mappingView==='list'?' fm-full-list-drawer':'') : isCustomSqlDrawer ? 'custom-sql-config-drawer' : isFilterDrawer ? 'filter-config-drawer' : isBranchDrawer ? 'branch-config-drawer' : undefined}
+      rootClassName={isFieldMappingDrawer ? 'field-mapping-config-drawer'+(mappingView==='list'?' fm-full-list-drawer':'') : undefined}
       styles={{
         body: { padding: 0, display: 'flex', flexDirection: 'column' },
         wrapper: { boxShadow: '-8px 0 24px -8px rgba(0,0,0,0.08)' },
@@ -1895,12 +1843,6 @@ export default function ConfigDrawer() {
                   }))}
                 />
             )}
-            {isCustomSqlDrawer && (
-              <Button loading={sqlGenerating} disabled={canvasMode !== 'EDIT' || !bodyReady}
-                onClick={() => sqlEditorRef.current?.generate()}>
-                自动生成语句
-              </Button>
-            )}
             {isFieldMappingDrawer && (columnMeta?.targets?.length ?? 0) > 1 && <Tooltip title="查看各目标字段（规则以第一个目标为参考）"><Button aria-label="查看各目标字段" icon={<TableOutlined />} onClick={() => setTargetFieldsOpen(true)} /></Tooltip>}
             {isTopActionDrawer && (
               <Button
@@ -1925,7 +1867,7 @@ export default function ConfigDrawer() {
 
           <div className="coze-drawer-body">
             {/* 按配置分组展示字段。 */}
-            {isScriptDrawer ? <ScriptProcessEditor key={node.id} manifestKey={manifest.key} config={node.config} onChange={patch => updateConfig(node.id, patch)} /> : grouped.length === 1 ? renderFields(grouped[0].fields) : (
+            {grouped.length === 1 ? renderFields(grouped[0].fields) : (
               <ConfigSections
                 key={`${node.id}:${manifest.key}`}
                 ghost

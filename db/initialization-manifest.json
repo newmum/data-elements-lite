@@ -6,7 +6,7 @@
   "columns": 1007,
   "explicitIndexes": 96,
   "seedRows": {
-    "rm_org_t": 2,
+    "rm_org_t": 116,
     "rm_user_t": 1,
     "rm_role_t": 2,
     "rm_user_org_rela_t": 1,
@@ -24,8 +24,8 @@
   "defaultPasswordHashIncluded": true,
   "outputs": {
     "db/schema.sql": "774537cd5fd653619dd4425933ddb0ebc086407e9ffb731c80bcc378d7f447fd",
-    "db/mysql/init.sql": "000d2edc1c3d9a082b8e5bfda52805eaf1d50e9eb51ff3804a6d8ef73a36ff7b",
-    "db/dameng/init.sql": "7a905bfcd10615d13040bdde84c98defec04a44201ab14f16c1a8916e4f607d0",
-    "backend/src/main/resources/sql/seed.sql": "15ebcc7a5c321c599a9d2cd2e9e73befd19aefdbfe82d1e5402dc7ae4098f1dd"
+    "db/mysql/init.sql": "2e17ce75ce45dd988f7cd33383f649ec4c3608db11f85fae5d38d8aca68a2f55",
+    "db/dameng/init.sql": "cc3031f92e8d6b6880046a66872052bb56077e4063c088628bd8e9c828bebb3c",
+    "backend/src/main/resources/sql/seed.sql": "9ee2e7f9471bee8e957ea3cb465225a6805d34c5a0d6f40dbe05b3d61206321f"
   }
 }
