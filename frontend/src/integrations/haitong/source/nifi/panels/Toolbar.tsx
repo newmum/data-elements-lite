@@ -918,7 +918,7 @@ export default function Toolbar() {
         </button>
       </Popover>
 
-      <div style={{ display: 'inline-flex', gap: 8 }}>
+      <div className="coze-toolbar__actions" style={{ display: 'inline-flex', gap: 8 }}>
         <CanvasThemeToggle />
         <Tooltip title={isChengtianIntegration ? '外部运行端尚未配置到当前租户，画布只保存和发布设计版本' : nativeDetails.tooltip}>
           <span><Button className="coze-toolbar__action" icon={nativeChecking ? <BusyIndicator /> : <LinkOutlined />} disabled={isChengtianIntegration || nativeChecking || !canOpenNative} onClick={handleOpenNifi}>详情</Button></span>

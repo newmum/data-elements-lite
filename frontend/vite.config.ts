@@ -77,7 +77,7 @@ export default defineConfig(({mode}) => {
     optimizeDeps: {include: ['element-plus/es/components/alert/style/css', 'element-plus/es/components/descriptions/style/css', 'element-plus/es/components/descriptions-item/style/css']},
     server: {host: '127.0.0.1', port: 3010, strictPort: true, proxy: {
       '/dev-api': {target: backend, changeOrigin: true, rewrite: path => path.replace(/^\/dev-api/, '')},
-      ...Object.fromEntries(['/nifi', '/dws', '/api', '/dst', '/sym', '/portal'].map(path => [path, {target: backend, changeOrigin: true}])),
+      ...Object.fromEntries(['/nifi', '/ods', '/dws', '/api', '/dst', '/sym', '/portal'].map(path => [path, {target: backend, changeOrigin: true}])),
     }},
     build: {rollupOptions: {output: {manualChunks: {
             // 拆分node_modules下的大型依赖

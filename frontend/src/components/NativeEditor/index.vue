@@ -9,8 +9,8 @@
       <div class="native-editor-status__content">
         <template v-if="loadError">
           <strong>画布未能加载</strong>
-          <p>请重试，已保存的任务内容会保留。</p>
-          <el-button type="primary" @click="load">重新加载</el-button>
+          <p>请重新加载页面后重试，已保存的任务内容会保留。</p>
+          <el-button type="primary" @click="reloadPage">重新加载页面</el-button>
         </template>
         <template v-else>
           <span class="native-editor-status__spinner" aria-hidden="true" />
@@ -30,6 +30,7 @@ const loadError = ref(false);
 let dispose: (() => void) | undefined;
 let revision = 0;
 const closeCanvas = () => window.dispatchEvent(new CustomEvent('haitong:nifi-close-requested'));
+const reloadPage = () => window.location.reload();
 async function load() {
   const current = ++revision;
   dispose?.(); dispose = undefined;
