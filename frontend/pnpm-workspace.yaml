@@ -1,0 +1,9 @@
+packages:
+  - '.'
+  - 'src/integrations/*'
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+  vue-demi: true
+  core-js: false
+  core-js-pure: false

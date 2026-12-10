@@ -1,0 +1,26 @@
+{
+  "name": "@lite/yunti-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./mount.tsx",
+  "dependencies": {
+    "@ant-design/icons": "6.2.5",
+    "@antv/g2": "5.4.8",
+    "@antv/x6": "3.1.7",
+    "@antv/x6-react-shape": "3.0.1",
+    "@tanstack/react-query": "5.101.0",
+    "antd": "6.4.4",
+    "nanoid": "5.1.14",
+    "react": "19.2.7",
+    "react-router-dom": "6.30.4",
+    "zod": "3.25.76",
+    "zundo": "2.3.0",
+    "zustand": "5.0.14",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3"
+  }
+}

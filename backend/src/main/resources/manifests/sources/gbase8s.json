@@ -1,0 +1,41 @@
+{
+  "key": "source.gbase8s",
+  "category": "source",
+  "label": "GBase 8s 数据源",
+  "icon": "gbase",
+  "description": "南大通用 GBase 8s OLTP 数据源",
+  "fields": [
+    { "key": "host", "label": "主机", "type": "text", "required": true },
+    { "key": "port", "label": "端口", "type": "number", "default": 9088 },
+    { "key": "database", "label": "数据库", "type": "text", "required": true },
+    { "key": "serverName", "label": "实例名", "type": "text", "required": true },
+    { "key": "dbLocale", "label": "DB Locale", "type": "text", "default": "zh_CN.utf8", "group": "advanced" },
+    { "key": "clientLocale", "label": "Client Locale", "type": "text", "default": "zh_CN.utf8", "group": "advanced" },
+    { "key": "username", "label": "用户名", "type": "text", "required": true },
+    { "key": "password", "label": "密码", "type": "password", "required": true },
+    { "key": "table", "label": "表名", "type": "table-picker", "required": true },
+    { "key": "incrementalColumn", "label": "增量字段", "type": "text" },
+    {"key": "batchSize", "label": "单批最大条数", "type": "number", "group": "read", "help": "每个输出 FlowFile 最多包含的记录数（Max Rows Per FlowFile），不限制查询总量；取值 1～2147483647。", "default": 5000},
+    {"key": "maxRowsPerRun", "label": "JDBC 抓取批大小", "type": "number", "group": "read", "help": "驱动每次抓取的建议行数（Fetch Size），不限制本次查询总量；0 使用驱动默认值。保留既有配置键 maxRowsPerRun。", "default": 20000},
+    { "key": "schedulingPeriod", "label": "调度周期", "type": "duration", "default": "60 sec", "group": "schedule" }
+  ],
+  "compile": {
+    "controllerServices": [{ "localId": "dbcp", "type": "org.apache.nifi.dbcp.DBCPConnectionPool", "properties": {
+      "Database Connection URL": "jdbc:gbasedbt-sqli://${config.host}:${config.port}/${config.database}:GBASEDBTSERVER=${config.serverName};DB_LOCALE=${config.dbLocale};CLIENT_LOCALE=${config.clientLocale}",
+      "Database Driver Class Name": "com.gbasedbt.jdbc.Driver",
+      "Database Driver Locations": "${jdbc.driverLocations}/gbasedbtjdbc.jar",
+      "Database User": "${config.username}",
+      "Password": "${config.password}"
+    }}],
+    "processors": [
+      { "localId": "fetch", "type": "com.linewell.microservice.processors.database.GenerateDateTableFetch", "schedulingPeriod": "${config.schedulingPeriod}", "schedulingStrategy": "TIMER_DRIVEN", "properties": { "Database Connection Pooling Service": "${cs.dbcp}", "Table Name": "${config.table}", "Maximum-value Columns": "${config.incrementalColumn}", "gen-table-fetch-partition-size": "10000",
+          "gen-table-column-for-val-partitioning": "${config.incrementalColumn}",
+          "fetch-partition-type": "2",
+          "fetch-partition-type-count": "1",
+          "Max Wait Time": "0 seconds" } },
+      { "localId": "execute", "type": "org.apache.nifi.processors.standard.ExecuteSQLRecord", "properties": { "Database Connection Pooling Service": "${cs.dbcp}", "Record Writer": "${cs.jsonWriter}" } }
+    ],
+    "internalConnections": [{ "from": "fetch", "to": "execute", "relationship": "success" }],
+    "outlets": [{ "name": "default", "processorRef": "execute", "relationship": "success" }]
+  }
+}

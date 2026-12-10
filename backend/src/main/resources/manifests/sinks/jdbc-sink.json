@@ -1,0 +1,161 @@
+{
+  "key": "sink.jdbc",
+  "category": "sink",
+  "label": "JDBC 写入",
+  "icon": "database",
+  "description": "通用 JDBC 目标数据库写入组件",
+  "fields": [
+    {
+      "key": "dbType",
+      "label": "数据库类型",
+      "type": "select",
+      "required": true,
+      "default": "MySQL",
+      "options": [
+        {
+          "label": "MySQL",
+          "value": "MySQL"
+        },
+        {
+          "label": "Oracle",
+          "value": "Oracle"
+        },
+        {
+          "label": "Oracle 12+",
+          "value": "Oracle 12+"
+        },
+        {
+          "label": "达梦 DM",
+          "value": "DM"
+        },
+        {
+          "label": "GBase 8a",
+          "value": "GBASE8A"
+        },
+        {
+          "label": "GBase 8s",
+          "value": "GBASE8S"
+        }
+      ]
+    },
+    {
+      "key": "jdbcUrl",
+      "label": "JDBC URL",
+      "type": "text",
+      "required": true,
+      "placeholder": "jdbc:mysql://host:3306/database"
+    },
+    {
+      "key": "username",
+      "label": "用户名",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "password",
+      "label": "密码",
+      "type": "password",
+      "required": true
+    },
+    {
+      "key": "table",
+      "label": "目标表",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "writerType",
+      "label": "目标表写入组件",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "label": "Linewell 自定义写入（支持 MERGE）",
+          "value": "LINEWELL_PUT_DATABASE_RECORD"
+        },
+        {
+          "label": "NiFi 原生 PutDatabaseRecord",
+          "value": "NIFI_PUT_DATABASE_RECORD"
+        }
+      ],
+      "help": "Oracle 默认使用 Linewell 自定义写入，其他数据库默认使用 NiFi 原生 PutDatabaseRecord。选择 Linewell 组件时，写入方式会自动默认为 MERGE，也可以根据业务改选 UPSERT、INSERT、UPDATE 或 DELETE。选择 NiFi 原生组件时会自动切回新增（INSERT），且 MERGE 不可选。"
+    },
+    {
+      "key": "statementType",
+      "label": "写入方式",
+      "type": "select",
+      "default": "INSERT",
+      "options": [
+        {
+          "label": "有则更新无则新增（UPSERT）",
+          "value": "UPSERT"
+        },
+        {
+          "label": "合并写入（MERGE，Linewell 自定义组件）",
+          "value": "MERGE"
+        },
+        {
+          "label": "新增（INSERT）",
+          "value": "INSERT"
+        },
+        {
+          "label": "更新（UPDATE）",
+          "value": "UPDATE"
+        },
+        {
+          "label": "删除（DELETE）",
+          "value": "DELETE"
+        }
+      ]
+    },
+    {
+      "key": "updateKeys",
+      "label": "更新键",
+      "type": "text",
+      "default": "",
+      "placeholder": "id",
+      "help": "UPSERT、UPDATE 或 DELETE 时用于匹配目标表记录"
+    },
+    {
+      "key": "insertThenMerge",
+      "label": "先新增，失败后合并",
+      "type": "switch",
+      "default": false,
+      "help": "先批量INSERT，失败批次再按匹配键MERGE；连接重试仍由原写入组件处理。须选择支持MERGE的Linewell组件并配置真实业务匹配键；合并仍失败时保留数据待处理。"
+    }
+  ],
+  "compile": {
+    "controllerServices": [
+      {
+        "localId": "dbcp",
+        "type": "org.apache.nifi.dbcp.DBCPConnectionPool",
+        "properties": {
+          "Database Connection URL": "${config.jdbcUrl}",
+          "Database Driver Class Name": "${jdbc.driverClass}",
+          "Database Driver Locations": "${jdbc.driverLocations}",
+          "Database User": "${config.username}",
+          "Password": "${config.password}"
+        }
+      }
+    ],
+    "processors": [
+      {
+        "localId": "put",
+        "type": "org.apache.nifi.processors.standard.PutDatabaseRecord",
+        "properties": {
+          "Record Reader": "${cs.jsonReader}",
+          "Database Connection Pooling Service": "${cs.dbcp}",
+          "Database Type": "${jdbc.databaseType}",
+          "Statement Type": "${jdbc.statementType}",
+          "Update Keys": "${config.updateKeys}",
+          "Table Name": "${config.table}",
+          "Unmatched Field Behavior": "Ignore Unmatched Fields",
+          "Unmatched Column Behavior": "Ignore Unmatched Columns"
+        }
+      }
+    ],
+    "internalConnections": [],
+    "inlet": "put",
+    "outlets": []
+  }
+}

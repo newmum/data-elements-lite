@@ -1,0 +1,333 @@
+/* Keep the original NiFi editor layout; only its palette follows HaiTong. */
+/* The canvas owns viewport scrolling. Body portals must not resize the page
+   while a tooltip or dropdown is being measured or animated. */
+body.haitong-nifi-active {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.nifi-workspace {
+  width: 100%;
+  height: 100vh;
+  color-scheme: light;
+  --canvas-bg: #ffffff;
+  --canvas-dot: #dedede;
+  --node-bg: #ffffff;
+  --node-border: #e0e0e0;
+  --node-border-selected: #1677ff;
+  --edge-color: #bfbfbf;
+  --text-primary: #262626;
+  --text-secondary: #595959;
+  --text-tertiary: #8c8c8c;
+  --surface: #fff;
+  --text: #262626;
+  --secondary: #595959;
+  --muted: #8c8c8c;
+  --border: #d9d9d9;
+  --error-card-bg: #fafafa;
+  --error-card-border: #f0f0f0;
+  --error-suggestion: #1677ff;
+  --picker-type-bg: #eef2ff;
+  --picker-type-text: #4f46e5;
+  --picker-schema-bg: #f1f5f9;
+  --picker-schema-text: #475569;
+  --picker-action-text: #4f46e5;
+  --picker-error-bg: #fff7e6;
+  --picker-error-border: #ffd8bf;
+  --picker-error-title: #ad4e00;
+  --picker-error-text: #8a3b12;
+  --picker-error-tip: #9a6a3a;
+}
+
+.native-editor-haitong[data-theme='dark'] .nifi-workspace {
+  color-scheme: dark;
+  --canvas-bg: #141414;
+  --canvas-dot: #434343;
+  --node-bg: #1f1f1f;
+  --node-border: #434343;
+  --node-border-hover: #696969;
+  --node-border-selected: #4096ff;
+  --node-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+  --node-shadow-hover: 0 10px 28px rgba(0, 0, 0, .4);
+  --node-shadow-selected: 0 0 0 2px rgba(64, 150, 255, .28), 0 10px 28px rgba(0, 0, 0, .4);
+  --edge-color: #8c8c8c;
+  --edge-color-hover: #69b1ff;
+  --edge-color-running: #4096ff;
+  --port-bg: #1f1f1f;
+  --port-border: #8c8c8c;
+  --port-border-hover: #69b1ff;
+  --text-primary: #f0f0f0;
+  --text-secondary: #bfbfbf;
+  --text-tertiary: #8c8c8c;
+  --text-disabled: #666666;
+  --surface: #1f1f1f;
+  --text: #f0f0f0;
+  --secondary: #bfbfbf;
+  --muted: #8c8c8c;
+  --border: #434343;
+  --error-card-bg: #262626;
+  --error-card-border: #434343;
+  --error-suggestion: #69b1ff;
+  --picker-type-bg: #343434;
+  --picker-type-text: #e0e0e0;
+  --picker-schema-bg: #343434;
+  --picker-schema-text: #d9d9d9;
+  --picker-action-text: #91caff;
+  --picker-error-bg: #33271b;
+  --picker-error-border: #71502e;
+  --picker-error-title: #ffd591;
+  --picker-error-text: #f8c590;
+  --picker-error-tip: #deb58d;
+  --fm-bg-canvas: #141414;
+  --fm-bg-panel: #1f1f1f;
+  --fm-bg-row-hover: #303030;
+  --fm-bg-row-active: #303030;
+  --fm-bg-row-mapped: #1e352b;
+  --fm-list-header-bg: #262626;
+  --fm-list-selected-bg: #303030;
+  --fm-border-default: #434343;
+  --fm-border-hover: #4096ff;
+  --fm-text-primary: #f0f0f0;
+  --fm-text-secondary: #bfbfbf;
+  --fm-text-tertiary: #8c8c8c;
+  --fm-edge-idle: #696969;
+  --fm-edge-active: #69b1ff;
+  --fm-edge-disabled: #595959;
+  background: var(--canvas-bg);
+}
+
+/* Node cards, runtime panel, canvas tools and popovers are separate surfaces. */
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-node__section-content,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .runtime-overview__grid div,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .field-mapping-policy,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .field-mapping-sql-preview {
+  background: #262626;
+  color: var(--text-primary);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-node__completion {
+  background: #162b21;
+  border-color: #3d6650;
+  color: #9ee0b3;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-node__completion-desc { color: #8fd5a6; }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-node__watermark-row {
+  background: #262626;
+  border-color: #595959;
+  color: #d9d9d9;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-node__watermark-row span { color: var(--text-secondary); }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .runtime-overview {
+  background: rgba(31, 31, 31, .96);
+  border-color: var(--node-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-toolbar,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-add-node,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-controls,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-empty,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-node-plus,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .node-selector__card,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .mapping-row,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .condition-builder__row,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .branch-editor__route,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .branch-editor__default {
+  background: var(--node-bg);
+  color: var(--text-primary);
+  border-color: var(--node-border);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-toolbar { border-bottom-color: var(--node-border); }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-toolbar__state {
+  color: #d9d9d9;
+  background: #303030;
+  border-color: #434343;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-toolbar__state.is-running {
+  color: #69b1ff;
+  background: #162a3d;
+  border-color: #315371;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-drawer-footer .ant-btn-default:not(:disabled) {
+  color: #f0f0f0;
+  background: #303030;
+  border-color: #595959;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-drawer-footer .ant-btn-default:not(:disabled):hover {
+  color: #ffffff;
+  background: #434343;
+  border-color: #8c8c8c;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-controls__btn:hover,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-toolbar__name:hover { background: #303030; }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-controls__divider { background: var(--node-border); }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .filter-editor--business,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .branch-editor,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .mapping-row[data-enabled='false'] { background: #171717; }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-dsl-actions { background: rgba(31, 31, 31, .94); border-color: var(--node-border); }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .nifi-page-skeleton { background: var(--canvas-bg); }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .nifi-page-skeleton__toolbar,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .nifi-page-skeleton__step span { background: var(--node-bg); border-color: var(--node-border); }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .nifi-page-skeleton__copy strong,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .nifi-page-skeleton__step { color: var(--text-primary); }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .x6-graph { background: var(--canvas-bg); }
+
+/* The mapping table has a few handcrafted cells alongside Ant's themed cells. */
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-list-table .ant-table-thead > tr > th {
+  border-bottom-color: var(--fm-border-default);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-list-table .ant-table-tbody > tr > td {
+  border-bottom-color: var(--fm-border-default);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-list-table .ant-table-tbody > tr.is-selected:hover > td {
+  background: var(--fm-list-selected-bg);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-list-relation-arrow {
+  color: #69b1ff;
+}
+
+.nifi-workspace .canvas-theme-toggle {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-theme-toggle:hover {
+  color: var(--text-primary);
+  background: #303030;
+}
+
+/* Keep the original mapping/editor structure while replacing remaining fixed light surfaces. */
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-topbar,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-bottombar,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-mapping-card,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .custom-sql-editor,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .filter-editor,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .start-mode-picker__group .ant-radio-wrapper {
+  background: var(--node-bg);
+  color: var(--text-primary);
+  border-color: var(--node-border);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-mapping-card.is-active,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .start-mode-picker__group .ant-radio-wrapper:hover {
+  background: #303030;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-field-chip-source .ant-select-selector,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-field-chip-target .ant-select-selector,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .filter-editor__table-block,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .condition-builder__index,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .branch-editor__route-index {
+  background: #262626 !important;
+  color: var(--text-primary);
+  border-color: var(--node-border);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-field-panel-source .fm-port,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-field-panel-target .fm-port,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-card-port {
+  background: var(--node-bg);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-policy-title,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-field-row.is-active .fm-field-name { color: var(--text-primary); }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .coze-toolbar__back { background: #303030; color: #d9d9d9; }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .nifi-page-skeleton__toolbar i,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .nifi-page-skeleton__toolbar span,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .nifi-page-skeleton__toolbar b {
+  background: linear-gradient(90deg, #262626 25%, #383838 50%, #262626 75%);
+  background-size: 200% 100%;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .nifi-page-skeleton__step.is-active span { background: #303030; color: #d9d9d9; }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-expression-input,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-constant-chip,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-lookup-hint code,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-lookup-sql,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .custom-sql-editor__table-block,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .custom-sql-editor__field-type,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .materialize-ddl-editor .cm-editor,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .field-mapping-dsl-view .cm-editor {
+  background: #171717;
+  color: var(--text-primary);
+  border-color: var(--node-border);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .cm-editor,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .cm-scroller,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .cm-gutters {
+  background: #171717;
+  color: var(--text-primary);
+  border-color: var(--node-border);
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .cm-activeLine,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .cm-activeLineGutter { background: #303030; }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .cm-cursor { border-left-color: #f0f0f0; }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .cm-selectionBackground { background: #264f78 !important; }
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-fx-large,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-pk-tag,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .fm-transform-help { background: #303030; color: #d9d9d9; }
+
+/* Ant portals mount outside .nifi-workspace, so give them the same palette. */
+.native-editor-haitong[data-theme='dark'] body.haitong-nifi-active .ant-drawer-root,
+.native-editor-haitong[data-theme='dark'] body.haitong-nifi-active .ant-modal-root,
+.native-editor-haitong[data-theme='dark'] body.haitong-nifi-active .ant-popover,
+.native-editor-haitong[data-theme='dark'] body.haitong-nifi-active .ant-dropdown {
+  --surface: #1f1f1f;
+  --text: #f0f0f0;
+  --secondary: #bfbfbf;
+  --border: #434343;
+  color-scheme: dark;
+}
+
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .ant-btn-primary:not(:disabled):not(.ant-btn-dangerous) {
+  color: #ffffff !important;
+  background: #177ddc !important;
+  border-color: #177ddc !important;
+}
+
+/* Start is a single black split action in dark mode, including its menu trigger. */
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-start-actions .ant-btn-primary:not(:disabled) {
+  color: #ffffff !important;
+  background: #101010 !important;
+  border-color: #595959 !important;
+  box-shadow: none;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-start-actions .ant-btn-primary:not(:disabled):hover {
+  background: #252525 !important;
+  border-color: #8c8c8c !important;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-start-actions .ant-btn-primary:not(:disabled):active {
+  background: #000000 !important;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-start-actions .ant-btn-primary:focus-visible {
+  outline: 2px solid #bfbfbf;
+  outline-offset: 2px;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .canvas-start-actions .ant-btn-primary:disabled {
+  color: #8c8c8c;
+  background: #181818;
+  border-color: #383838;
+  box-shadow: none;
+}
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .ant-select-disabled .ant-select-selection-item,
+.native-editor-haitong[data-theme='dark'] .nifi-workspace .ant-select-disabled .ant-select-selection-placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Task selection reuses the authorized chain; the graph owns the remaining viewport. */
+.nifi-workspace .canvas-workarea {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+.nifi-workspace .canvas-workarea__graph { flex: 1; min-width: 0; min-height: 0; position: relative; overflow: hidden; }
+.nifi-workspace .coze-node.is-context { border-style: dashed; opacity: .8; }
+
+.nifi-workspace button.coze-toolbar__state { cursor: pointer; font: inherit; font-size: 12px; }
+.nifi-workspace .canvas-runtime-popover { max-width: calc(100vw - 32px); }
+.canvas-runtime-metrics { display: grid; grid-template-columns: repeat(3, minmax(70px, 1fr)); gap: 14px 24px; min-width: 280px; }
+.canvas-runtime-metrics div { display: flex; flex-direction: column; gap: 4px; }
+.canvas-runtime-metrics span { color: var(--text-secondary); font-size: 12px; }
+.canvas-runtime-metrics strong { color: var(--text-primary); font-size: 14px; }
+.canvas-runtime-metrics__warning { grid-column: 1 / -1; margin: 0; color: var(--status-warning); font-size: 12px; }

@@ -1,0 +1,76 @@
+server:
+  port: ${LITE_PORT:8091}
+  address: ${LITE_BIND:127.0.0.1}
+  error:
+    include-message: never
+spring:
+  config:
+    import: optional:file:${LITE_CONFIG:${user.home}/.data-elements-lite/application.properties}
+  application:
+    name: data-elements-lite
+  main:
+    banner-mode: off
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      use-big-decimal-for-floats: true
+lite:
+  database:
+    url: ${LITE_DATABASE_URL}
+    username: ${LITE_DB_USER}
+    password: ${LITE_DB_PASSWORD}
+  master-key: ${LITE_MASTER_KEY}
+  driver-directory: ${LITE_DRIVER_DIRECTORY:drivers}
+  nifi:
+    url: ${LITE_NIFI_URL:https://localhost:8443}
+    username: ${LITE_NIFI_USER:}
+    password: ${LITE_NIFI_PASSWORD:}
+    parent-group: ${LITE_NIFI_PARENT:root}
+    truststore: ${LITE_NIFI_TRUSTSTORE:}
+    truststore-password: ${LITE_NIFI_TRUSTSTORE_PASSWORD:}
+    driver-paths:
+      MYSQL: ${LITE_NIFI_MYSQL_DRIVER:}
+      ORACLE: ${LITE_NIFI_ORACLE_DRIVER:}
+      DAMENG: ${LITE_NIFI_DAMENG_DRIVER:}
+      GBASE8A: ${LITE_NIFI_GBASE8A_DRIVER:}
+      GBASE8S: ${LITE_NIFI_GBASE8S_DRIVER:}
+
+magic-api:
+  sql-column-case: camel
+  auto-import-module: db,jsons,httpx,kafka,flowEs,flowRedis,flowDataSource,flowRuntime,dataScope
+  page:
+    page: current
+    size: size
+    default-page: 1
+    default-size: 10
+  crud:
+    logic-delete-column: is_del
+    logic-delete-value: 1
+  web: /api/web
+  prefix: ''
+  resource:
+    type: database
+    table-name: api_file_t
+    prefix: /magic-api
+  backup:
+    enable: true
+    table-name: api_backup_t
+sa-token:
+  token-name: token
+  timeout: 28800
+  is-concurrent: true
+  is-share: false
+  is-read-cookie: false
+  is-log: false
+data-element:
+  system-config:
+    ui-component-cache-enabled: false
+    cache-enabled: false
+    ui-component-redis-key: data-elements-lite:ui-components:v1:active
+    ui-component-version-redis-key: data-elements-lite:ui-components:v1:version
+flowserve:
+  runtime:
+    public-prefix: /dws/flowserve/published
+
+storage:
+  error-root-dir: ${user.home}/.data-elements-lite/runtime/logs

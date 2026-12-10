@@ -1,0 +1,89 @@
+{
+  "table": "sym_config_t",
+  "rows": [
+    {
+      "tid": "lite_access_delay_enabled",
+      "config_group": "ACCESS_UPDATE_DELAY",
+      "config_code": "enabled",
+      "config_name": "更新时效监测",
+      "config_value": "true",
+      "value_type": "BOOLEAN",
+      "config_scope": "INTERNAL",
+      "cache_ttl_seconds": 60,
+      "version_no": 1,
+      "is_use": 1,
+      "is_del": 0,
+      "is_encrypt": 0
+    },
+    {
+      "tid": "lite_access_delay_scheduledGraceMinutes",
+      "config_group": "ACCESS_UPDATE_DELAY",
+      "config_code": "scheduledGraceMinutes",
+      "config_name": "定时任务容忍分钟",
+      "config_value": "30",
+      "value_type": "INTEGER",
+      "config_scope": "INTERNAL",
+      "cache_ttl_seconds": 60,
+      "version_no": 1,
+      "is_use": 1,
+      "is_del": 0,
+      "is_encrypt": 0
+    },
+    {
+      "tid": "lite_access_delay_realtimeSilenceMinutes",
+      "config_group": "ACCESS_UPDATE_DELAY",
+      "config_code": "realtimeSilenceMinutes",
+      "config_name": "实时任务静默分钟",
+      "config_value": "15",
+      "value_type": "INTEGER",
+      "config_scope": "INTERNAL",
+      "cache_ttl_seconds": 60,
+      "version_no": 1,
+      "is_use": 1,
+      "is_del": 0,
+      "is_encrypt": 0
+    },
+    {
+      "tid": "lite_access_delay_severeOverdueMinutes",
+      "config_group": "ACCESS_UPDATE_DELAY",
+      "config_code": "severeOverdueMinutes",
+      "config_name": "严重超期分钟",
+      "config_value": "120",
+      "value_type": "INTEGER",
+      "config_scope": "INTERNAL",
+      "cache_ttl_seconds": 60,
+      "version_no": 1,
+      "is_use": 1,
+      "is_del": 0,
+      "is_encrypt": 0
+    },
+    {
+      "tid": "lite_access_delay_timeZone",
+      "config_group": "ACCESS_UPDATE_DELAY",
+      "config_code": "timeZone",
+      "config_name": "时效判定时区",
+      "config_value": "Asia/Shanghai",
+      "value_type": "STRING",
+      "config_scope": "INTERNAL",
+      "cache_ttl_seconds": 60,
+      "version_no": 1,
+      "is_use": 1,
+      "is_del": 0,
+      "is_encrypt": 0
+    },
+    {
+      "tid": "cc39d8feeaaa4261a783fa5aa7656b98",
+      "config_group": "PORTAL",
+      "config_code": "logo",
+      "config_name": "系统Logo",
+      "config_value": "/logo.ico",
+      "value_type": "STRING",
+      "config_scope": "PUBLIC",
+      "cache_ttl_seconds": 1800,
+      "version_no": 3,
+      "is_use": 1,
+      "is_del": 0,
+      "is_encrypt": 0
+    }
+  ]
+}
